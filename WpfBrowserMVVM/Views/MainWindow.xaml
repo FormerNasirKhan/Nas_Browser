@@ -1,0 +1,65 @@
+<Window x:Class="WpfBrowserMVVM.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:WpfBrowserMVVM.ViewModels"
+        mc:Ignorable="d"
+        Title="{Binding Title}" Height="720" Width="1200" WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="150"/>
+        </Grid.RowDefinitions>
+
+        <!-- Toolbar -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="AddressBox"
+                     Grid.Column="0" Margin="0,0,6,0"
+                     Height="30" VerticalContentAlignment="Center"
+                     Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}"
+                     KeyDown="AddressBox_KeyDown"/>
+
+            <Button Grid.Column="1" Width="70" Content="Go" Margin="0,0,6,0"
+                    Click="GoButton_Click"/>
+            <Button Grid.Column="2" Width="100" Content="Clear History"
+                    Command="{Binding ClearHistoryCommand}"/>
+        </Grid>
+
+        <!-- Web Browser -->
+        <WebBrowser x:Name="Browser" Grid.Row="1" />
+
+        <!-- History -->
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="History" FontWeight="Bold" Margin="0,5,0,5"/>
+
+            <ListBox Grid.Row="1" ItemsSource="{Binding History}" MouseDoubleClick="HistoryBox_MouseDoubleClick">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="0,4">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="{Binding Url}" FontWeight="SemiBold"/>
+                            <TextBlock Grid.Row="1" Text="{Binding Timestamp}" FontSize="10" Foreground="Gray"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+    </Grid>
+</Window>
